@@ -112,6 +112,33 @@ MONGO_URL = os.environ.get('MONGO_URL', 'mongodb://localhost:27017')
 client = AsyncIOMotorClient(MONGO_URL)
 db = client.fooddelivery
 
+# Custom JSON encoder for MongoDB ObjectId
+class JSONEncoder(json.JSONEncoder):
+    def default(self, obj):
+        if isinstance(obj, ObjectId):
+            return str(obj)
+        if isinstance(obj, datetime):
+            return obj.isoformat()
+        return super().default(obj)
+
+def convert_objectid(data):
+    """Convert MongoDB ObjectId to string in the response data"""
+    if isinstance(data, list):
+        return [convert_objectid(item) for item in data]
+    elif isinstance(data, dict):
+        for key, value in data.items():
+            if isinstance(value, ObjectId):
+                data[key] = str(value)
+            elif isinstance(value, datetime):
+                data[key] = value.isoformat()
+            elif isinstance(value, (dict, list)):
+                data[key] = convert_objectid(value)
+        # Remove the MongoDB _id field and replace with our custom id
+        if '_id' in data:
+            data.pop('_id')
+        return data
+    return data
+
 @app.on_event("startup")
 async def startup_event():
     # Create sample data
