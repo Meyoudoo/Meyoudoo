@@ -190,7 +190,7 @@ function App() {
                 className="text-2xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent cursor-pointer"
                 onClick={() => setCurrentView('home')}
               >
-                FoodExpress
+                MEYOUFOOD
               </h1>
             </div>
             
