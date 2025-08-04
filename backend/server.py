@@ -7,6 +7,8 @@ import os
 import uuid
 from datetime import datetime
 from enum import Enum
+from bson import ObjectId
+import json
 
 # Pydantic models
 class UserType(str, Enum):
