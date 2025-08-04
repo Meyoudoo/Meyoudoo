@@ -376,7 +376,7 @@ async def get_menu_items(category: Optional[str] = None, restaurant_id: Optional
         query["restaurant_id"] = restaurant_id
     
     menu_items = await db.menu_items.find(query).to_list(100)
-    return menu_items
+    return convert_objectid(menu_items)
 
 @app.get("/api/")
 async def root():
