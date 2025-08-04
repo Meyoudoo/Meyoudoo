@@ -396,50 +396,74 @@ function App() {
             <div className="bg-white rounded-lg shadow-lg p-6">
               <h3 className="text-2xl font-bold text-gray-800 mb-6">Menu</h3>
               
-              <Tabs defaultValue={Object.keys(groupMenuByCategory())[0]} className="w-full">
-                <TabsList className="grid w-full grid-cols-auto">
-                  {Object.keys(groupMenuByCategory()).map((category) => (
-                    <TabsTrigger key={category} value={category} className="capitalize">
-                      {category}
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-                
-                {Object.entries(groupMenuByCategory()).map(([category, items]) => (
-                  <TabsContent key={category} value={category}>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {items.map((item) => (
-                        <Card key={item.id} className="hover:shadow-lg transition-shadow">
-                          <CardContent className="p-4">
-                            <div className="flex justify-between items-start mb-3">
-                              <div className="flex-1">
-                                <h4 className="font-bold text-lg mb-1">{item.name}</h4>
-                                <p className="text-gray-600 text-sm mb-2">{item.description}</p>
-                                <p className="text-lg font-bold text-orange-600">${item.price}</p>
+              {menuItems.length === 0 ? (
+                <div className="text-center py-8">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-600 mx-auto mb-4"></div>
+                  <p className="text-gray-500">Chargement du menu...</p>
+                </div>
+              ) : Object.keys(groupMenuByCategory()).length === 0 ? (
+                <div className="text-center py-8">
+                  <p className="text-gray-500">Aucun menu disponible pour ce restaurant</p>
+                </div>
+              ) : (
+                <Tabs defaultValue={Object.keys(groupMenuByCategory())[0]} className="w-full">
+                  <TabsList className="grid w-full" style={{gridTemplateColumns: `repeat(${Object.keys(groupMenuByCategory()).length}, 1fr)`}}>
+                    {Object.keys(groupMenuByCategory()).map((category) => (
+                      <TabsTrigger key={category} value={category} className="capitalize">
+                        {category === 'pizza' ? 'Pizza' :
+                         category === 'burgers' ? 'Burgers' :
+                         category === 'appetizers' ? 'Entrées' :
+                         category === 'asian' ? 'Asiatique' :
+                         category === 'mains' ? 'Plats Principaux' :
+                         category === 'desserts' ? 'Desserts' :
+                         category === 'beverages' ? 'Boissons' :
+                         category}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                  
+                  {Object.entries(groupMenuByCategory()).map(([category, items]) => (
+                    <TabsContent key={category} value={category} className="mt-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {items.map((item) => (
+                          <Card key={item.id} className="hover:shadow-lg transition-shadow">
+                            <CardContent className="p-4">
+                              <div className="flex justify-between items-start mb-3">
+                                <div className="flex-1">
+                                  <h4 className="font-bold text-lg mb-1">{item.name}</h4>
+                                  <p className="text-gray-600 text-sm mb-2">{item.description}</p>
+                                  <p className="text-lg font-bold text-orange-600">${item.price}</p>
+                                  {item.preparation_time && (
+                                    <p className="text-xs text-gray-500 flex items-center mt-1">
+                                      <Clock className="h-3 w-3 mr-1" />
+                                      {item.preparation_time} min
+                                    </p>
+                                  )}
+                                </div>
+                                {item.image_url && (
+                                  <img
+                                    src={item.image_url}
+                                    alt={item.name}
+                                    className="w-20 h-20 object-cover rounded-lg ml-4"
+                                  />
+                                )}
                               </div>
-                              {item.image_url && (
-                                <img
-                                  src={item.image_url}
-                                  alt={item.name}
-                                  className="w-20 h-20 object-cover rounded-lg ml-4"
-                                />
-                              )}
-                            </div>
-                            <Button
-                              onClick={() => addToCart(item)}
-                              className="w-full"
-                              disabled={!item.available}
-                            >
-                              <Plus className="h-4 w-4 mr-2" />
-                              Ajouter au panier
-                            </Button>
-                          </CardContent>
-                        </Card>
-                      ))}
-                    </div>
-                  </TabsContent>
-                ))}
-              </Tabs>
+                              <Button
+                                onClick={() => addToCart(item)}
+                                className="w-full"
+                                disabled={!item.available}
+                              >
+                                <Plus className="h-4 w-4 mr-2" />
+                                Ajouter au panier
+                              </Button>
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
+                    </TabsContent>
+                  ))}
+                </Tabs>
+              )}
             </div>
           </div>
         )}
