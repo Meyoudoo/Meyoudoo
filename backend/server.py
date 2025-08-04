@@ -306,19 +306,19 @@ async def create_sample_data():
 @app.get("/api/restaurants")
 async def get_restaurants():
     restaurants = await db.restaurants.find().to_list(100)
-    return restaurants
+    return convert_objectid(restaurants)
 
 @app.get("/api/restaurants/{restaurant_id}")
 async def get_restaurant(restaurant_id: str):
     restaurant = await db.restaurants.find_one({"id": restaurant_id})
     if not restaurant:
         raise HTTPException(status_code=404, detail="Restaurant not found")
-    return restaurant
+    return convert_objectid(restaurant)
 
 @app.get("/api/restaurants/{restaurant_id}/menu")
 async def get_restaurant_menu(restaurant_id: str):
     menu_items = await db.menu_items.find({"restaurant_id": restaurant_id}).to_list(100)
-    return menu_items
+    return convert_objectid(menu_items)
 
 @app.post("/api/orders")
 async def create_order(order: Order):
