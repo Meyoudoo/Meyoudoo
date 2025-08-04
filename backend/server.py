@@ -96,7 +96,7 @@ class Order(BaseModel):
     estimated_delivery_time: Optional[str] = None
 
 # FastAPI app
-app = FastAPI(title="FoodDelivery API", version="1.0.0")
+app = FastAPI(title="MEYOUFOOD API", version="1.0.0")
 
 # CORS middleware
 app.add_middleware(
