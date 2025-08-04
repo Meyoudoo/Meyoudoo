@@ -342,14 +342,14 @@ async def get_orders(customer_id: Optional[str] = None, restaurant_id: Optional[
         query["restaurant_id"] = restaurant_id
     
     orders = await db.orders.find(query).sort("created_at", -1).to_list(100)
-    return orders
+    return convert_objectid(orders)
 
 @app.get("/api/orders/{order_id}")
 async def get_order(order_id: str):
     order = await db.orders.find_one({"id": order_id})
     if not order:
         raise HTTPException(status_code=404, detail="Order not found")
-    return order
+    return convert_objectid(order)
 
 @app.put("/api/orders/{order_id}/status")
 async def update_order_status(order_id: str, status_data: dict):
