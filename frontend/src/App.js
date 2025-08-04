@@ -139,10 +139,15 @@ function App() {
     }
   };
 
-  const selectRestaurant = (restaurant) => {
+  const selectRestaurant = async (restaurant) => {
     setSelectedRestaurant(restaurant);
     setCurrentView('restaurant');
-    fetchRestaurantMenu(restaurant.id);
+    setMenuItems([]); // Clear previous menu items
+    try {
+      await fetchRestaurantMenu(restaurant.id);
+    } catch (error) {
+      console.error('Error loading restaurant menu:', error);
+    }
   };
 
   const filteredRestaurants = restaurants.filter(restaurant =>
@@ -152,12 +157,14 @@ function App() {
 
   const groupMenuByCategory = () => {
     const grouped = {};
+    console.log('Grouping menu items:', menuItems); // Debug log
     menuItems.forEach(item => {
       if (!grouped[item.category]) {
         grouped[item.category] = [];
       }
       grouped[item.category].push(item);
     });
+    console.log('Grouped menu:', grouped); // Debug log
     return grouped;
   };
 
